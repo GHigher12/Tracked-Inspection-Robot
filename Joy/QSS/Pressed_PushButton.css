@@ -1,0 +1,12 @@
+/* 按钮基本样式：白色背景+浅灰边框+明显圆角 */
+QPushButton {
+    background-color: #F0F0F0;
+    border: 1px solid #999999; /* 浅灰色边框 */
+    border-radius: 6px; /* 加大圆角，视觉更柔和（可调整为8-12px） */
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); /* 按下时内阴影，模拟按压凹陷 */
+    color: #333333; /* 深灰色文字 */
+    font-size: 14px;
+    /* 可选：轻微阴影增强圆角立体感，不破坏简洁风格 */
+}
+
+

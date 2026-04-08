@@ -1,0 +1,3169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1199</width>
+    <height>917</height>
+   </rect>
+  </property>
+  <property name="font">
+   <font>
+    <family>Arial</family>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>Intelligent inspection robot GUI</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="resource.qrc">
+    <normaloff>:/icons/icon/window_icon.png</normaloff>:/icons/icon/window_icon.png</iconset>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>70</y>
+      <width>191</width>
+      <height>373</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_6">
+       <item>
+        <widget class="QPushButton" name="pushButton_check">
+         <property name="minimumSize">
+          <size>
+           <width>81</width>
+           <height>31</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 按钮基本样式：白色背景+浅灰边框+明显圆角 */
+QPushButton {
+    background-color: #FFFFFF; /* 白色背景 */
+    border: 1px solid #CCCCCC; /* 浅灰色边框 */
+    border-radius: 6px; /* 加大圆角，视觉更柔和（可调整为8-12px） */
+
+    color: #333333; /* 深灰色文字 */
+    font-size: 14px;
+    /* 可选：轻微阴影增强圆角立体感，不破坏简洁风格 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* 鼠标悬停状态 */
+QPushButton:hover {
+    border-color: #AAAAAA;
+    background-color: #FAFAFA;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05); /* 悬停时阴影轻微加深 */
+}
+
+/* 鼠标按下状态 */
+QPushButton:pressed {
+    background-color: #F0F0F0;
+    border-color: #999999;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); /* 按下时内阴影，模拟按压凹陷 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    background-color: #F5F5F5;
+    border-color: #DDDDDD;
+    color: #999999;
+    box-shadow: none; /* 禁用时去除阴影，弱化显示 */
+}</string>
+         </property>
+         <property name="text">
+          <string>检测串口</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QRadioButton" name="radioButton">
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>11</pointsize>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="tabletTracking">
+          <bool>false</bool>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QRadioButton {
+    color: #272727;
+}
+QRadioButton:disabled {
+    color: #808086;
+    padding: 2px;
+}
+QRadioButton::indicator {
+    height: 14px;
+    width: 14px;
+    border-style:solid;
+    border-radius:7px;
+    border-width: 1px;
+}
+QRadioButton::indicator:checked {
+    border-color: #48a5fd;
+    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.4,fx:0.5, fy:0.5, stop:0 #ffffff, stop:0.5 #ffffff, stop:0.6 #48a5fd, stop:1 #48a5fd);
+}
+QRadioButton::indicator:!checked {
+    border-color: #a9b7c6;
+    background-color: #fbfdfa;
+}</string>
+         </property>
+         <property name="text">
+          <string>手柄控制</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>13</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboBox_serial">
+       <property name="font">
+        <font>
+         <family>Times New Roman</family>
+         <pointsize>-1</pointsize>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* 基本样式：白色背景、蓝色边框 */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4A90E2; /* 蓝色边框，可根据实际调整色值 */
+    border-radius: 2px; /* 轻微圆角，贴近示例的直角感 */
+    padding: 3px 8px; /* 内边距，让文本不贴边 */
+    min-width: 60px; /* 最小宽度，可根据需求调整 */
+    color: #333333; /* 文本颜色 */
+    font-size: 14px; /* 字体大小，匹配示例视觉比例 */
+}
+
+/* 下拉按钮样式：与主体融合 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px; /* 下拉按钮宽度 */
+    border-left: 1px solid #EEEEEE; /* 左侧分隔线，弱化边界 */
+    background-color: transparent; /* 背景透明，与主体一致 */
+}
+
+/* 下拉箭头样式：深色简洁箭头 */
+QComboBox::down-arrow {
+    image: url(:/icons/icon/down_arrow.png); /* 可替换为实际箭头图标，建议12x12px */
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+
+/* 聚焦状态：保持边框样式一致性 */
+QComboBox:focus {
+    border-color: #4A90E2; /* 聚焦时维持蓝色边框，避免过度变化 */
+    outline: none; /* 去除默认焦点外框 */
+}
+
+/* 下拉列表框样式：与主体风格统一 */
+QComboBox QAbstractItemView {
+    border: 1px solid #DDDDDD;
+    background-color: white;
+    selection-background-color: #E8F0FE; /* 选中项背景色，浅蓝色调呼应边框 */
+    selection-color: #333333;
+    padding: 2px;
+    font-size: 14px;
+}</string>
+       </property>
+       <property name="editable">
+        <bool>false</bool>
+       </property>
+       <property name="currentText">
+        <string>COM1</string>
+       </property>
+       <item>
+        <property name="text">
+         <string>COM1</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>COM2</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>COM3</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item>
+      <spacer name="verticalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>13</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QLabel" name="label_2">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>波特率</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>18</width>
+           <height>23</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBox_baud">
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>-1</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 基本样式：白色背景、蓝色边框 */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4A90E2; /* 蓝色边框，可根据实际调整色值 */
+    border-radius: 2px; /* 轻微圆角，贴近示例的直角感 */
+    padding: 3px 8px; /* 内边距，让文本不贴边 */
+    min-width: 60px; /* 最小宽度，可根据需求调整 */
+    color: #333333; /* 文本颜色 */
+    font-size: 14px; /* 字体大小，匹配示例视觉比例 */
+}
+
+/* 下拉按钮样式：与主体融合 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px; /* 下拉按钮宽度 */
+    border-left: 1px solid #EEEEEE; /* 左侧分隔线，弱化边界 */
+    background-color: transparent; /* 背景透明，与主体一致 */
+}
+
+/* 下拉箭头样式：深色简洁箭头 */
+QComboBox::down-arrow {
+    image: url(:/icons/icon/down_arrow.png); /* 可替换为实际箭头图标，建议12x12px */
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+
+/* 聚焦状态：保持边框样式一致性 */
+QComboBox:focus {
+    border-color: #4A90E2; /* 聚焦时维持蓝色边框，避免过度变化 */
+    outline: none; /* 去除默认焦点外框 */
+}
+
+/* 下拉列表框样式：与主体风格统一 */
+QComboBox QAbstractItemView {
+    border: 1px solid #DDDDDD;
+    background-color: white;
+    selection-background-color: #E8F0FE; /* 选中项背景色，浅蓝色调呼应边框 */
+    selection-color: #333333;
+    padding: 2px;
+    font-size: 14px;
+}</string>
+         </property>
+         <property name="editable">
+          <bool>false</bool>
+         </property>
+         <property name="currentText">
+          <string>115200</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>115200</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>9600</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>19200</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>38400</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer_3">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>13</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <item>
+        <widget class="QLabel" name="label_3">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>停止位</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>18</width>
+           <height>23</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBox_stopbit">
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>-1</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 基本样式：白色背景、蓝色边框 */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4A90E2; /* 蓝色边框，可根据实际调整色值 */
+    border-radius: 2px; /* 轻微圆角，贴近示例的直角感 */
+    padding: 3px 8px; /* 内边距，让文本不贴边 */
+    min-width: 60px; /* 最小宽度，可根据需求调整 */
+    color: #333333; /* 文本颜色 */
+    font-size: 14px; /* 字体大小，匹配示例视觉比例 */
+}
+
+/* 下拉按钮样式：与主体融合 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px; /* 下拉按钮宽度 */
+    border-left: 1px solid #EEEEEE; /* 左侧分隔线，弱化边界 */
+    background-color: transparent; /* 背景透明，与主体一致 */
+}
+
+/* 下拉箭头样式：深色简洁箭头 */
+QComboBox::down-arrow {
+    image: url(:/icons/icon/down_arrow.png); /* 可替换为实际箭头图标，建议12x12px */
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+
+/* 聚焦状态：保持边框样式一致性 */
+QComboBox:focus {
+    border-color: #4A90E2; /* 聚焦时维持蓝色边框，避免过度变化 */
+    outline: none; /* 去除默认焦点外框 */
+}
+
+/* 下拉列表框样式：与主体风格统一 */
+QComboBox QAbstractItemView {
+    border: 1px solid #DDDDDD;
+    background-color: white;
+    selection-background-color: #E8F0FE; /* 选中项背景色，浅蓝色调呼应边框 */
+    selection-color: #333333;
+    padding: 2px;
+    font-size: 14px;
+}</string>
+         </property>
+         <property name="editable">
+          <bool>false</bool>
+         </property>
+         <property name="currentText">
+          <string>1</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>1</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>1.5</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>2</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer_4">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>13</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_3">
+       <item>
+        <widget class="QLabel" name="label_4">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>数据位</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>18</width>
+           <height>23</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBox_databit">
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>-1</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 基本样式：白色背景、蓝色边框 */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4A90E2; /* 蓝色边框，可根据实际调整色值 */
+    border-radius: 2px; /* 轻微圆角，贴近示例的直角感 */
+    padding: 3px 8px; /* 内边距，让文本不贴边 */
+    min-width: 60px; /* 最小宽度，可根据需求调整 */
+    color: #333333; /* 文本颜色 */
+    font-size: 14px; /* 字体大小，匹配示例视觉比例 */
+}
+
+/* 下拉按钮样式：与主体融合 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px; /* 下拉按钮宽度 */
+    border-left: 1px solid #EEEEEE; /* 左侧分隔线，弱化边界 */
+    background-color: transparent; /* 背景透明，与主体一致 */
+}
+
+/* 下拉箭头样式：深色简洁箭头 */
+QComboBox::down-arrow {
+    image: url(:/icons/icon/down_arrow.png); /* 可替换为实际箭头图标，建议12x12px */
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+
+/* 聚焦状态：保持边框样式一致性 */
+QComboBox:focus {
+    border-color: #4A90E2; /* 聚焦时维持蓝色边框，避免过度变化 */
+    outline: none; /* 去除默认焦点外框 */
+}
+
+/* 下拉列表框样式：与主体风格统一 */
+QComboBox QAbstractItemView {
+    border: 1px solid #DDDDDD;
+    background-color: white;
+    selection-background-color: #E8F0FE; /* 选中项背景色，浅蓝色调呼应边框 */
+    selection-color: #333333;
+    padding: 2px;
+    font-size: 14px;
+}</string>
+         </property>
+         <property name="editable">
+          <bool>false</bool>
+         </property>
+         <property name="currentText">
+          <string>8</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>8</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>7</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>6</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>5</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer_5">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>13</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_4">
+       <item>
+        <widget class="QLabel" name="label_5">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>校验位</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_4">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>18</width>
+           <height>23</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBox_checkbit">
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>-1</pointsize>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 基本样式：白色背景、蓝色边框 */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4A90E2; /* 蓝色边框，可根据实际调整色值 */
+    border-radius: 2px; /* 轻微圆角，贴近示例的直角感 */
+    padding: 3px 8px; /* 内边距，让文本不贴边 */
+    min-width: 60px; /* 最小宽度，可根据需求调整 */
+    color: #333333; /* 文本颜色 */
+    font-size: 14px; /* 字体大小，匹配示例视觉比例 */
+}
+
+/* 下拉按钮样式：与主体融合 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px; /* 下拉按钮宽度 */
+    border-left: 1px solid #EEEEEE; /* 左侧分隔线，弱化边界 */
+    background-color: transparent; /* 背景透明，与主体一致 */
+}
+
+/* 下拉箭头样式：深色简洁箭头 */
+QComboBox::down-arrow {
+    image: url(:/icons/icon/down_arrow.png); /* 可替换为实际箭头图标，建议12x12px */
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+
+/* 聚焦状态：保持边框样式一致性 */
+QComboBox:focus {
+    border-color: #4A90E2; /* 聚焦时维持蓝色边框，避免过度变化 */
+    outline: none; /* 去除默认焦点外框 */
+}
+
+/* 下拉列表框样式：与主体风格统一 */
+QComboBox QAbstractItemView {
+    border: 1px solid #DDDDDD;
+    background-color: white;
+    selection-background-color: #E8F0FE; /* 选中项背景色，浅蓝色调呼应边框 */
+    selection-color: #333333;
+    padding: 2px;
+    font-size: 14px;
+}</string>
+         </property>
+         <property name="editable">
+          <bool>false</bool>
+         </property>
+         <property name="currentText">
+          <string>None</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>None</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Odd</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Even</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer_6">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>13</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_5">
+       <item>
+        <widget class="QLabel" name="label_6">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 9px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>串口操作</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_7">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>10</width>
+           <height>23</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButton_open">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>32</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 按钮基本样式：白色背景+浅灰边框+明显圆角 */
+QPushButton {
+    background-color: #FFFFFF; /* 白色背景 */
+    border: 1px solid #CCCCCC; /* 浅灰色边框 */
+    border-radius: 6px; /* 加大圆角，视觉更柔和（可调整为8-12px） */
+
+    color: #333333; /* 深灰色文字 */
+    font-size: 14px;
+    /* 可选：轻微阴影增强圆角立体感，不破坏简洁风格 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* 鼠标悬停状态 */
+QPushButton:hover {
+    border-color: #AAAAAA;
+    background-color: #FAFAFA;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05); /* 悬停时阴影轻微加深 */
+}
+
+/* 鼠标按下状态 */
+QPushButton:pressed {
+    background-color: #F0F0F0;
+    border-color: #999999;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); /* 按下时内阴影，模拟按压凹陷 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    background-color: #F5F5F5;
+    border-color: #DDDDDD;
+    color: #999999;
+    box-shadow: none; /* 禁用时去除阴影，弱化显示 */
+}</string>
+         </property>
+         <property name="text">
+          <string>打开串口</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QLabel" name="label_9">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>1060</x>
+      <y>250</y>
+      <width>131</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>22</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>思源黑体</family>
+      <pointsize>-1</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+      <stylestrategy>PreferDefault</stylestrategy>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 10px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+    </property>
+    <property name="text">
+     <string>机器人运动速度</string>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdNumber_2">
+    <property name="geometry">
+     <rect>
+      <x>710</x>
+      <y>450</y>
+      <width>51</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>12</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 晶体数码管整体样式：深黑外壳+轻微边框 */
+QLCDNumber {
+    background-color: #0F0F0F; /* 深黑色背景，模拟数码管外壳 */
+    border: 2px solid #333333; /* 深灰色边框，增强外壳质感 */
+    border-radius: 6px; /* 轻微圆角，贴近数码管实体造型 */
+    padding: 8px 12px; /* 内边距，让分段与外壳有间距 */
+}
+
+/* 数码管分段样式（核心：发光效果+清晰轮廓） */
+QLCDNumber::segment {
+    color: #00FFFF; /* 青色发光色（经典数码管色，可改为#FF4500红色/#32CD32绿色） */
+    background-color: transparent; /* 分段背景透明，继承深黑外壳 */
+    text-shadow: 0 0 6px #00FFFF, 0 0 10px #00FFFF; /* 双重光晕，模拟晶体发光扩散效果 */
+    border: 1px solid rgba(0, 255, 255, 0.3); /* 分段细边框，增强分段轮廓感 */
+}
+
+/* 可选：禁用状态（分段变暗，模拟断电效果） */
+QLCDNumber:disabled::segment {
+    color: #666666;
+    text-shadow: none;
+    border-color: transparent;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Box</enum>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>700</x>
+      <y>40</y>
+      <width>351</width>
+      <height>501</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-image: url(:/icons/icon/robot.png);</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdNumber_3">
+    <property name="geometry">
+     <rect>
+      <x>1000</x>
+      <y>450</y>
+      <width>51</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>12</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 晶体数码管整体样式：深黑外壳+轻微边框 */
+QLCDNumber {
+    background-color: #0F0F0F; /* 深黑色背景，模拟数码管外壳 */
+    border: 2px solid #333333; /* 深灰色边框，增强外壳质感 */
+    border-radius: 6px; /* 轻微圆角，贴近数码管实体造型 */
+    padding: 8px 12px; /* 内边距，让分段与外壳有间距 */
+}
+
+/* 数码管分段样式（核心：发光效果+清晰轮廓） */
+QLCDNumber::segment {
+    color: #00FFFF; /* 青色发光色（经典数码管色，可改为#FF4500红色/#32CD32绿色） */
+    background-color: transparent; /* 分段背景透明，继承深黑外壳 */
+    text-shadow: 0 0 6px #00FFFF, 0 0 10px #00FFFF; /* 双重光晕，模拟晶体发光扩散效果 */
+    border: 1px solid rgba(0, 255, 255, 0.3); /* 分段细边框，增强分段轮廓感 */
+}
+
+/* 可选：禁用状态（分段变暗，模拟断电效果） */
+QLCDNumber:disabled::segment {
+    color: #666666;
+    text-shadow: none;
+    border-color: transparent;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Box</enum>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdNumber_1">
+    <property name="geometry">
+     <rect>
+      <x>960</x>
+      <y>340</y>
+      <width>51</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>12</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 晶体数码管整体样式：深黑外壳+轻微边框 */
+QLCDNumber {
+    background-color: #0F0F0F; /* 深黑色背景，模拟数码管外壳 */
+    border: 2px solid #333333; /* 深灰色边框，增强外壳质感 */
+    border-radius: 6px; /* 轻微圆角，贴近数码管实体造型 */
+    padding: 8px 12px; /* 内边距，让分段与外壳有间距 */
+}
+
+/* 数码管分段样式（核心：发光效果+清晰轮廓） */
+QLCDNumber::segment {
+    color: #00FFFF; /* 青色发光色（经典数码管色，可改为#FF4500红色/#32CD32绿色） */
+    background-color: transparent; /* 分段背景透明，继承深黑外壳 */
+    text-shadow: 0 0 6px #00FFFF, 0 0 10px #00FFFF; /* 双重光晕，模拟晶体发光扩散效果 */
+    border: 1px solid rgba(0, 255, 255, 0.3); /* 分段细边框，增强分段轮廓感 */
+}
+
+/* 可选：禁用状态（分段变暗，模拟断电效果） */
+QLCDNumber:disabled::segment {
+    color: #666666;
+    text-shadow: none;
+    border-color: transparent;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Box</enum>
+    </property>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>550</x>
+      <y>550</y>
+      <width>633</width>
+      <height>321</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_7">
+       <item>
+        <spacer name="horizontalSpacer_6">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>228</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_8">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 10px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>手柄控制方法</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_5">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>258</width>
+           <height>30</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_7">
+       <property name="minimumSize">
+        <size>
+         <width>631</width>
+         <height>281</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">border-image: url(:/icons/icon/joysticks.png);
+</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QLCDNumber" name="lcdNumber_5">
+    <property name="geometry">
+     <rect>
+      <x>960</x>
+      <y>210</y>
+      <width>51</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>12</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 晶体数码管整体样式：深黑外壳+轻微边框 */
+QLCDNumber {
+    background-color: #0F0F0F; /* 深黑色背景，模拟数码管外壳 */
+    border: 2px solid #333333; /* 深灰色边框，增强外壳质感 */
+    border-radius: 6px; /* 轻微圆角，贴近数码管实体造型 */
+    padding: 8px 12px; /* 内边距，让分段与外壳有间距 */
+}
+
+/* 数码管分段样式（核心：发光效果+清晰轮廓） */
+QLCDNumber::segment {
+    color: #00FFFF; /* 青色发光色（经典数码管色，可改为#FF4500红色/#32CD32绿色） */
+    background-color: transparent; /* 分段背景透明，继承深黑外壳 */
+    text-shadow: 0 0 6px #00FFFF, 0 0 10px #00FFFF; /* 双重光晕，模拟晶体发光扩散效果 */
+    border: 1px solid rgba(0, 255, 255, 0.3); /* 分段细边框，增强分段轮廓感 */
+}
+
+/* 可选：禁用状态（分段变暗，模拟断电效果） */
+QLCDNumber:disabled::segment {
+    color: #666666;
+    text-shadow: none;
+    border-color: transparent;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Box</enum>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="lcdNumber_4">
+    <property name="geometry">
+     <rect>
+      <x>860</x>
+      <y>10</y>
+      <width>51</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>12</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 晶体数码管整体样式：深黑外壳+轻微边框 */
+QLCDNumber {
+    background-color: #0F0F0F; /* 深黑色背景，模拟数码管外壳 */
+    border: 2px solid #333333; /* 深灰色边框，增强外壳质感 */
+    border-radius: 6px; /* 轻微圆角，贴近数码管实体造型 */
+    padding: 8px 12px; /* 内边距，让分段与外壳有间距 */
+}
+
+/* 数码管分段样式（核心：发光效果+清晰轮廓） */
+QLCDNumber::segment {
+    color: #00FFFF; /* 青色发光色（经典数码管色，可改为#FF4500红色/#32CD32绿色） */
+    background-color: transparent; /* 分段背景透明，继承深黑外壳 */
+    text-shadow: 0 0 6px #00FFFF, 0 0 10px #00FFFF; /* 双重光晕，模拟晶体发光扩散效果 */
+    border: 1px solid rgba(0, 255, 255, 0.3); /* 分段细边框，增强分段轮廓感 */
+}
+
+/* 可选：禁用状态（分段变暗，模拟断电效果） */
+QLCDNumber:disabled::segment {
+    color: #666666;
+    text-shadow: none;
+    border-color: transparent;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Box</enum>
+    </property>
+   </widget>
+   <widget class="QPlainTextEdit" name="plainTextEdit">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>550</y>
+      <width>531</width>
+      <height>321</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPlainTextEdit {
+	border-width: 1px;
+	border-style: solid;
+	border-color: qlineargradient(spread:pad, x1:0.5, y1:1, x2:0.5, y2:0, stop:0 rgba(0, 113, 255, 255), stop:1 rgba(91, 171, 252, 255));
+}</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_about">
+    <property name="geometry">
+     <rect>
+      <x>1110</x>
+      <y>0</y>
+      <width>81</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>81</width>
+      <height>71</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777215</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>Arial</family>
+      <pointsize>-1</pointsize>
+      <weight>50</weight>
+      <bold>false</bold>
+      <stylestrategy>PreferDefault</stylestrategy>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 按钮基本样式：白色背景+浅灰边框+明显圆角 */
+QPushButton {
+    background-color: #FFFFFF; /* 白色背景 */
+    border: 1px solid #CCCCCC; /* 浅灰色边框 */
+    border-radius: 6px; /* 加大圆角，视觉更柔和（可调整为8-12px） */
+
+    color: #333333; /* 深灰色文字 */
+    font-size: 14px;
+    /* 可选：轻微阴影增强圆角立体感，不破坏简洁风格 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* 鼠标悬停状态 */
+QPushButton:hover {
+    border-color: #AAAAAA;
+    background-color: #FAFAFA;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05); /* 悬停时阴影轻微加深 */
+}
+
+/* 鼠标按下状态 */
+QPushButton:pressed {
+    background-color: #F0F0F0;
+    border-color: #999999;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); /* 按下时内阴影，模拟按压凹陷 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    background-color: #F5F5F5;
+    border-color: #DDDDDD;
+    color: #999999;
+    box-shadow: none; /* 禁用时去除阴影，弱化显示 */
+}</string>
+    </property>
+    <property name="text">
+     <string>About</string>
+    </property>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>460</y>
+      <width>191</width>
+      <height>73</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_8">
+     <item>
+      <widget class="QPushButton" name="pushButton_send">
+       <property name="minimumSize">
+        <size>
+         <width>81</width>
+         <height>71</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>思源黑体</family>
+         <pointsize>-1</pointsize>
+         <weight>50</weight>
+         <bold>false</bold>
+         <stylestrategy>PreferDefault</stylestrategy>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* 按钮基本样式：白色背景+浅灰边框+明显圆角 */
+QPushButton {
+    background-color: #FFFFFF; /* 白色背景 */
+    border: 1px solid #CCCCCC; /* 浅灰色边框 */
+    border-radius: 6px; /* 加大圆角，视觉更柔和（可调整为8-12px） */
+
+    color: #333333; /* 深灰色文字 */
+    font-size: 14px;
+    /* 可选：轻微阴影增强圆角立体感，不破坏简洁风格 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* 鼠标悬停状态 */
+QPushButton:hover {
+    border-color: #AAAAAA;
+    background-color: #FAFAFA;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05); /* 悬停时阴影轻微加深 */
+}
+
+/* 鼠标按下状态 */
+QPushButton:pressed {
+    background-color: #F0F0F0;
+    border-color: #999999;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); /* 按下时内阴影，模拟按压凹陷 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    background-color: #F5F5F5;
+    border-color: #DDDDDD;
+    color: #999999;
+    box-shadow: none; /* 禁用时去除阴影，弱化显示 */
+}</string>
+       </property>
+       <property name="text">
+        <string>发送</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_8">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>28</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_stop">
+       <property name="minimumSize">
+        <size>
+         <width>81</width>
+         <height>71</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <family>思源黑体</family>
+         <pointsize>-1</pointsize>
+         <weight>50</weight>
+         <bold>false</bold>
+         <stylestrategy>PreferDefault</stylestrategy>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* 按钮基本样式：白色背景+浅灰边框+明显圆角 */
+QPushButton {
+    background-color: #FFFFFF; /* 白色背景 */
+    border: 1px solid #CCCCCC; /* 浅灰色边框 */
+    border-radius: 6px; /* 加大圆角，视觉更柔和（可调整为8-12px） */
+
+    color: #333333; /* 深灰色文字 */
+    font-size: 14px;
+    /* 可选：轻微阴影增强圆角立体感，不破坏简洁风格 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* 鼠标悬停状态 */
+QPushButton:hover {
+    border-color: #AAAAAA;
+    background-color: #FAFAFA;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05); /* 悬停时阴影轻微加深 */
+}
+
+/* 鼠标按下状态 */
+QPushButton:pressed {
+    background-color: #F0F0F0;
+    border-color: #999999;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); /* 按下时内阴影，模拟按压凹陷 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    background-color: #F5F5F5;
+    border-color: #DDDDDD;
+    color: #999999;
+    box-shadow: none; /* 禁用时去除阴影，弱化显示 */
+}</string>
+       </property>
+       <property name="text">
+        <string>停止</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>70</y>
+      <width>457</width>
+      <height>371</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_3">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_13">
+       <item>
+        <widget class="QLabel" name="label_10">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>111</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>行走电机</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinBox_4">
+         <property name="minimumSize">
+          <size>
+           <width>124</width>
+           <height>44</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+	background-color: #FFFFFF; /* 白色背景，突出蓝色轮廓 */
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4A90E2;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
+/* 按钮悬停状态：背景加深，图标颜色可同步调整（可选） */
+QSpinBox::down-button:hover,
+QSpinBox::up-button:hover {
+    background-color: #EAEAEA;
+    /* 可选：悬停时图标变深（需准备深色图标，或用filter调整） */
+    /* filter: brightness(0.8); */
+}
+
+/* 按钮按下状态：背景更深，模拟按压感 */
+QSpinBox::down-button:pressed,
+QSpinBox::up-button:pressed {
+    background-color: #DFDFDF;
+    /* 可选：按下时图标进一步加深 */
+    /* filter: brightness(0.7); */
+}
+
+/* 中间输入区域：强制文字居中（核心） */
+QSpinBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: #333333;
+    font-size: 14px;
+    text-align: center; /* 强制文字水平居中 */
+    padding: 0; /* 清除多余内边距，避免文字偏移 */
+    margin: auto; /* 辅助垂直居中 */
+    selection-background-color: #E8F0FE; /* 选中文本背景，浅蓝色调呼应轮廓 */
+}
+
+/* 禁用状态：整体弱化，图标也变灰 */
+QSpinBox:disabled {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+    color: #AAAAAA;
+}
+
+QSpinBox:disabled::down-button,
+QSpinBox:disabled::up-button {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+}
+
+QSpinBox:disabled::down-arrow,
+QSpinBox:disabled::up-arrow {
+    filter: grayscale(100%) brightness(1.5); /* 图标变灰，适配禁用状态 */
+}</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="horizontalSlider_4">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 滑动条轨道整体样式 */
+QSlider::groove:horizontal {
+    border: 1px solid #bbb;
+    background: white;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑动过的区域（核心修改：渐变灰色） */
+QSlider::sub-page:horizontal {
+    /* 灰色渐变：从浅灰到深灰，自然过渡 */
+    background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
+        stop: 0 #E0E0E0, stop: 1 #999999);
+    border: 1px solid #888; /* 灰色边框，与渐变呼应 */
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 未滑动的区域（保持白色，与灰色形成对比） */
+QSlider::add-page:horizontal {
+    background: #fff;
+    border: 1px solid #777;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑块样式（灰色系，与滑动区域风格统一） */
+QSlider::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #eee, stop:1 #ccc);
+    border: 1px solid #777;
+    width: 13px;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    border-radius: 4px;
+}
+
+/* 滑块悬停状态 */
+QSlider::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #fff, stop:1 #ddd);
+    border: 1px solid #444;
+    border-radius: 4px;
+}
+
+/* 禁用状态：滑动过的区域（浅灰，无渐变） */
+QSlider::sub-page:horizontal:disabled {
+    background: #ccc; /* 禁用时灰色变浅，弱化显示 */
+    border-color: #999;
+}
+
+/* 禁用状态：未滑动的区域 */
+QSlider::add-page:horizontal:disabled {
+    background: #eee;
+    border-color: #999;
+}
+
+/* 禁用状态：滑块 */
+QSlider::handle:horizontal:disabled {
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}</string>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="singleStep">
+          <number>1</number>
+         </property>
+         <property name="pageStep">
+          <number>10</number>
+         </property>
+         <property name="value">
+          <number>0</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_12">
+       <item>
+        <widget class="QLabel" name="label_11">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>111</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>升降电机</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinBox_5">
+         <property name="minimumSize">
+          <size>
+           <width>124</width>
+           <height>44</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+	background-color: #FFFFFF; /* 白色背景，突出蓝色轮廓 */
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4A90E2;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
+/* 按钮悬停状态：背景加深，图标颜色可同步调整（可选） */
+QSpinBox::down-button:hover,
+QSpinBox::up-button:hover {
+    background-color: #EAEAEA;
+    /* 可选：悬停时图标变深（需准备深色图标，或用filter调整） */
+    /* filter: brightness(0.8); */
+}
+
+/* 按钮按下状态：背景更深，模拟按压感 */
+QSpinBox::down-button:pressed,
+QSpinBox::up-button:pressed {
+    background-color: #DFDFDF;
+    /* 可选：按下时图标进一步加深 */
+    /* filter: brightness(0.7); */
+}
+
+/* 中间输入区域：强制文字居中（核心） */
+QSpinBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: #333333;
+    font-size: 14px;
+    text-align: center; /* 强制文字水平居中 */
+    padding: 0; /* 清除多余内边距，避免文字偏移 */
+    margin: auto; /* 辅助垂直居中 */
+    selection-background-color: #E8F0FE; /* 选中文本背景，浅蓝色调呼应轮廓 */
+}
+
+/* 禁用状态：整体弱化，图标也变灰 */
+QSpinBox:disabled {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+    color: #AAAAAA;
+}
+
+QSpinBox:disabled::down-button,
+QSpinBox:disabled::up-button {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+}
+
+QSpinBox:disabled::down-arrow,
+QSpinBox:disabled::up-arrow {
+    filter: grayscale(100%) brightness(1.5); /* 图标变灰，适配禁用状态 */
+}</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="horizontalSlider_5">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 滑动条轨道整体样式 */
+QSlider::groove:horizontal {
+    border: 1px solid #bbb;
+    background: white;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑动过的区域（核心修改：渐变灰色） */
+QSlider::sub-page:horizontal {
+    /* 灰色渐变：从浅灰到深灰，自然过渡 */
+    background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
+        stop: 0 #E0E0E0, stop: 1 #999999);
+    border: 1px solid #888; /* 灰色边框，与渐变呼应 */
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 未滑动的区域（保持白色，与灰色形成对比） */
+QSlider::add-page:horizontal {
+    background: #fff;
+    border: 1px solid #777;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑块样式（灰色系，与滑动区域风格统一） */
+QSlider::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #eee, stop:1 #ccc);
+    border: 1px solid #777;
+    width: 13px;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    border-radius: 4px;
+}
+
+/* 滑块悬停状态 */
+QSlider::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #fff, stop:1 #ddd);
+    border: 1px solid #444;
+    border-radius: 4px;
+}
+
+/* 禁用状态：滑动过的区域（浅灰，无渐变） */
+QSlider::sub-page:horizontal:disabled {
+    background: #ccc; /* 禁用时灰色变浅，弱化显示 */
+    border-color: #999;
+}
+
+/* 禁用状态：未滑动的区域 */
+QSlider::add-page:horizontal:disabled {
+    background: #eee;
+    border-color: #999;
+}
+
+/* 禁用状态：滑块 */
+QSlider::handle:horizontal:disabled {
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}</string>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="singleStep">
+          <number>1</number>
+         </property>
+         <property name="pageStep">
+          <number>10</number>
+         </property>
+         <property name="value">
+          <number>0</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_11">
+       <item>
+        <widget class="QLabel" name="label_12">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>111</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>回转电机</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinBox_1">
+         <property name="minimumSize">
+          <size>
+           <width>124</width>
+           <height>44</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+	background-color: #FFFFFF; /* 白色背景，突出蓝色轮廓 */
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4A90E2;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
+/* 按钮悬停状态：背景加深，图标颜色可同步调整（可选） */
+QSpinBox::down-button:hover,
+QSpinBox::up-button:hover {
+    background-color: #EAEAEA;
+    /* 可选：悬停时图标变深（需准备深色图标，或用filter调整） */
+    /* filter: brightness(0.8); */
+}
+
+/* 按钮按下状态：背景更深，模拟按压感 */
+QSpinBox::down-button:pressed,
+QSpinBox::up-button:pressed {
+    background-color: #DFDFDF;
+    /* 可选：按下时图标进一步加深 */
+    /* filter: brightness(0.7); */
+}
+
+/* 中间输入区域：强制文字居中（核心） */
+QSpinBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: #333333;
+    font-size: 14px;
+    text-align: center; /* 强制文字水平居中 */
+    padding: 0; /* 清除多余内边距，避免文字偏移 */
+    margin: auto; /* 辅助垂直居中 */
+    selection-background-color: #E8F0FE; /* 选中文本背景，浅蓝色调呼应轮廓 */
+}
+
+/* 禁用状态：整体弱化，图标也变灰 */
+QSpinBox:disabled {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+    color: #AAAAAA;
+}
+
+QSpinBox:disabled::down-button,
+QSpinBox:disabled::up-button {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+}
+
+QSpinBox:disabled::down-arrow,
+QSpinBox:disabled::up-arrow {
+    filter: grayscale(100%) brightness(1.5); /* 图标变灰，适配禁用状态 */
+}</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="horizontalSlider_1">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 滑动条轨道整体样式 */
+QSlider::groove:horizontal {
+    border: 1px solid #bbb;
+    background: white;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑动过的区域（核心修改：渐变灰色） */
+QSlider::sub-page:horizontal {
+    /* 灰色渐变：从浅灰到深灰，自然过渡 */
+    background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
+        stop: 0 #E0E0E0, stop: 1 #999999);
+    border: 1px solid #888; /* 灰色边框，与渐变呼应 */
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 未滑动的区域（保持白色，与灰色形成对比） */
+QSlider::add-page:horizontal {
+    background: #fff;
+    border: 1px solid #777;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑块样式（灰色系，与滑动区域风格统一） */
+QSlider::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #eee, stop:1 #ccc);
+    border: 1px solid #777;
+    width: 13px;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    border-radius: 4px;
+}
+
+/* 滑块悬停状态 */
+QSlider::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #fff, stop:1 #ddd);
+    border: 1px solid #444;
+    border-radius: 4px;
+}
+
+/* 禁用状态：滑动过的区域（浅灰，无渐变） */
+QSlider::sub-page:horizontal:disabled {
+    background: #ccc; /* 禁用时灰色变浅，弱化显示 */
+    border-color: #999;
+}
+
+/* 禁用状态：未滑动的区域 */
+QSlider::add-page:horizontal:disabled {
+    background: #eee;
+    border-color: #999;
+}
+
+/* 禁用状态：滑块 */
+QSlider::handle:horizontal:disabled {
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}</string>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="singleStep">
+          <number>1</number>
+         </property>
+         <property name="pageStep">
+          <number>10</number>
+         </property>
+         <property name="value">
+          <number>0</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_10">
+       <item>
+        <widget class="QLabel" name="label_13">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>111</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>左侧电机</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinBox_2">
+         <property name="minimumSize">
+          <size>
+           <width>124</width>
+           <height>44</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+	background-color: #FFFFFF; /* 白色背景，突出蓝色轮廓 */
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4A90E2;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
+/* 按钮悬停状态：背景加深，图标颜色可同步调整（可选） */
+QSpinBox::down-button:hover,
+QSpinBox::up-button:hover {
+    background-color: #EAEAEA;
+    /* 可选：悬停时图标变深（需准备深色图标，或用filter调整） */
+    /* filter: brightness(0.8); */
+}
+
+/* 按钮按下状态：背景更深，模拟按压感 */
+QSpinBox::down-button:pressed,
+QSpinBox::up-button:pressed {
+    background-color: #DFDFDF;
+    /* 可选：按下时图标进一步加深 */
+    /* filter: brightness(0.7); */
+}
+
+/* 中间输入区域：强制文字居中（核心） */
+QSpinBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: #333333;
+    font-size: 14px;
+    text-align: center; /* 强制文字水平居中 */
+    padding: 0; /* 清除多余内边距，避免文字偏移 */
+    margin: auto; /* 辅助垂直居中 */
+    selection-background-color: #E8F0FE; /* 选中文本背景，浅蓝色调呼应轮廓 */
+}
+
+/* 禁用状态：整体弱化，图标也变灰 */
+QSpinBox:disabled {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+    color: #AAAAAA;
+}
+
+QSpinBox:disabled::down-button,
+QSpinBox:disabled::up-button {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+}
+
+QSpinBox:disabled::down-arrow,
+QSpinBox:disabled::up-arrow {
+    filter: grayscale(100%) brightness(1.5); /* 图标变灰，适配禁用状态 */
+}</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="horizontalSlider_2">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 滑动条轨道整体样式 */
+QSlider::groove:horizontal {
+    border: 1px solid #bbb;
+    background: white;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑动过的区域（核心修改：渐变灰色） */
+QSlider::sub-page:horizontal {
+    /* 灰色渐变：从浅灰到深灰，自然过渡 */
+    background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
+        stop: 0 #E0E0E0, stop: 1 #999999);
+    border: 1px solid #888; /* 灰色边框，与渐变呼应 */
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 未滑动的区域（保持白色，与灰色形成对比） */
+QSlider::add-page:horizontal {
+    background: #fff;
+    border: 1px solid #777;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑块样式（灰色系，与滑动区域风格统一） */
+QSlider::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #eee, stop:1 #ccc);
+    border: 1px solid #777;
+    width: 13px;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    border-radius: 4px;
+}
+
+/* 滑块悬停状态 */
+QSlider::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #fff, stop:1 #ddd);
+    border: 1px solid #444;
+    border-radius: 4px;
+}
+
+/* 禁用状态：滑动过的区域（浅灰，无渐变） */
+QSlider::sub-page:horizontal:disabled {
+    background: #ccc; /* 禁用时灰色变浅，弱化显示 */
+    border-color: #999;
+}
+
+/* 禁用状态：未滑动的区域 */
+QSlider::add-page:horizontal:disabled {
+    background: #eee;
+    border-color: #999;
+}
+
+/* 禁用状态：滑块 */
+QSlider::handle:horizontal:disabled {
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}</string>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="singleStep">
+          <number>1</number>
+         </property>
+         <property name="pageStep">
+          <number>10</number>
+         </property>
+         <property name="value">
+          <number>0</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_9">
+       <item>
+        <widget class="QLabel" name="label_14">
+         <property name="enabled">
+          <bool>true</bool>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>111</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>思源黑体</family>
+           <pointsize>-1</pointsize>
+           <weight>50</weight>
+           <italic>false</italic>
+           <bold>false</bold>
+           <stylestrategy>PreferDefault</stylestrategy>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 16px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+         </property>
+         <property name="text">
+          <string>右侧电机</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinBox_3">
+         <property name="minimumSize">
+          <size>
+           <width>124</width>
+           <height>44</height>
+          </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <weight>50</weight>
+           <bold>false</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+	background-color: #FFFFFF; /* 白色背景，突出蓝色轮廓 */
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4A90E2;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
+/* 按钮悬停状态：背景加深，图标颜色可同步调整（可选） */
+QSpinBox::down-button:hover,
+QSpinBox::up-button:hover {
+    background-color: #EAEAEA;
+    /* 可选：悬停时图标变深（需准备深色图标，或用filter调整） */
+    /* filter: brightness(0.8); */
+}
+
+/* 按钮按下状态：背景更深，模拟按压感 */
+QSpinBox::down-button:pressed,
+QSpinBox::up-button:pressed {
+    background-color: #DFDFDF;
+    /* 可选：按下时图标进一步加深 */
+    /* filter: brightness(0.7); */
+}
+
+/* 中间输入区域：强制文字居中（核心） */
+QSpinBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: #333333;
+    font-size: 14px;
+    text-align: center; /* 强制文字水平居中 */
+    padding: 0; /* 清除多余内边距，避免文字偏移 */
+    margin: auto; /* 辅助垂直居中 */
+    selection-background-color: #E8F0FE; /* 选中文本背景，浅蓝色调呼应轮廓 */
+}
+
+/* 禁用状态：整体弱化，图标也变灰 */
+QSpinBox:disabled {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+    color: #AAAAAA;
+}
+
+QSpinBox:disabled::down-button,
+QSpinBox:disabled::up-button {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+}
+
+QSpinBox:disabled::down-arrow,
+QSpinBox:disabled::up-arrow {
+    filter: grayscale(100%) brightness(1.5); /* 图标变灰，适配禁用状态 */
+}</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="horizontalSlider_3">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>22</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/* 滑动条轨道整体样式 */
+QSlider::groove:horizontal {
+    border: 1px solid #bbb;
+    background: white;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑动过的区域（核心修改：渐变灰色） */
+QSlider::sub-page:horizontal {
+    /* 灰色渐变：从浅灰到深灰，自然过渡 */
+    background: qlineargradient(x1: 0, y1: 0.2, x2: 1, y2: 1,
+        stop: 0 #E0E0E0, stop: 1 #999999);
+    border: 1px solid #888; /* 灰色边框，与渐变呼应 */
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 未滑动的区域（保持白色，与灰色形成对比） */
+QSlider::add-page:horizontal {
+    background: #fff;
+    border: 1px solid #777;
+    height: 10px;
+    border-radius: 4px;
+}
+
+/* 滑块样式（灰色系，与滑动区域风格统一） */
+QSlider::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #eee, stop:1 #ccc);
+    border: 1px solid #777;
+    width: 13px;
+    margin-top: -2px;
+    margin-bottom: -2px;
+    border-radius: 4px;
+}
+
+/* 滑块悬停状态 */
+QSlider::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #fff, stop:1 #ddd);
+    border: 1px solid #444;
+    border-radius: 4px;
+}
+
+/* 禁用状态：滑动过的区域（浅灰，无渐变） */
+QSlider::sub-page:horizontal:disabled {
+    background: #ccc; /* 禁用时灰色变浅，弱化显示 */
+    border-color: #999;
+}
+
+/* 禁用状态：未滑动的区域 */
+QSlider::add-page:horizontal:disabled {
+    background: #eee;
+    border-color: #999;
+}
+
+/* 禁用状态：滑块 */
+QSlider::handle:horizontal:disabled {
+    background: #eee;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}</string>
+         </property>
+         <property name="minimum">
+          <number>-99</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="singleStep">
+          <number>1</number>
+         </property>
+         <property name="pageStep">
+          <number>10</number>
+         </property>
+         <property name="value">
+          <number>0</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QLabel" name="label_15">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>21</x>
+      <y>31</y>
+      <width>91</width>
+      <height>30</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>30</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>思源黑体</family>
+      <pointsize>-1</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+      <stylestrategy>PreferDefault</stylestrategy>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 10px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+    </property>
+    <property name="text">
+     <string>速度阈值</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="comboBox_speed_threshold">
+    <property name="geometry">
+     <rect>
+      <x>120</x>
+      <y>33</y>
+      <width>91</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>78</width>
+      <height>26</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>-1</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 基本样式：白色背景、蓝色边框 */
+QComboBox {
+    background-color: white;
+    border: 1px solid #4A90E2; /* 蓝色边框，可根据实际调整色值 */
+    border-radius: 2px; /* 轻微圆角，贴近示例的直角感 */
+    padding: 3px 8px; /* 内边距，让文本不贴边 */
+    min-width: 60px; /* 最小宽度，可根据需求调整 */
+    color: #333333; /* 文本颜色 */
+    font-size: 14px; /* 字体大小，匹配示例视觉比例 */
+}
+
+/* 下拉按钮样式：与主体融合 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 16px; /* 下拉按钮宽度 */
+    border-left: 1px solid #EEEEEE; /* 左侧分隔线，弱化边界 */
+    background-color: transparent; /* 背景透明，与主体一致 */
+}
+
+/* 下拉箭头样式：深色简洁箭头 */
+QComboBox::down-arrow {
+    image: url(:/icons/icon/down_arrow.png); /* 可替换为实际箭头图标，建议12x12px */
+    width: 12px;
+    height: 12px;
+    margin: 2px;
+}
+
+/* 聚焦状态：保持边框样式一致性 */
+QComboBox:focus {
+    border-color: #4A90E2; /* 聚焦时维持蓝色边框，避免过度变化 */
+    outline: none; /* 去除默认焦点外框 */
+}
+
+/* 下拉列表框样式：与主体风格统一 */
+QComboBox QAbstractItemView {
+    border: 1px solid #DDDDDD;
+    background-color: white;
+    selection-background-color: #E8F0FE; /* 选中项背景色，浅蓝色调呼应边框 */
+    selection-color: #333333;
+    padding: 2px;
+    font-size: 14px;
+}</string>
+    </property>
+    <property name="editable">
+     <bool>false</bool>
+    </property>
+    <property name="currentText">
+     <string>50</string>
+    </property>
+    <item>
+     <property name="text">
+      <string>50</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>100</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>150</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>200</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>250</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>300</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QLabel" name="label_16">
+    <property name="geometry">
+     <rect>
+      <x>370</x>
+      <y>460</y>
+      <width>301</width>
+      <height>81</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-image: url(:/icons/icon/keyboard.png);</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_17">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>480</y>
+      <width>81</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>22</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>思源黑体</family>
+      <pointsize>-1</pointsize>
+      <weight>50</weight>
+      <italic>false</italic>
+      <bold>false</bold>
+      <stylestrategy>PreferDefault</stylestrategy>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* 标签基础样式：浅背景+圆角+蓝色文字 */
+QLabel {
+    border-radius: 8px; /* 明显圆角，贴合示例的圆润感 */
+    padding: 4px 6px; /* 上下内边距4px，左右16px，让文字有足够空间 */
+	border: 1px solid #000000; /* 黑色边框，强化标签轮廓（可改为2px加粗） */
+    border-radius: 6px; /* 圆角与边框适配，避免直角生硬 */
+    color: #000000; /* 亮蓝色文字，清晰醒目（可根据实际调整色值） */
+    font-size: 14px; /* 适中字体大小，匹配视觉比例 */
+    text-align: center; /* 文字居中对齐，保持布局规整 */
+}
+QLabel:hover {
+    border-color: #333333; /* 悬停时边框稍浅，微妙反馈 */
+    background-color: #E8F1FF; /* 背景略深，增强交互感 */
+}</string>
+    </property>
+    <property name="text">
+     <string>键盘控制</string>
+    </property>
+   </widget>
+   <zorder>comboBox_speed_threshold</zorder>
+   <zorder>layoutWidget</zorder>
+   <zorder>layoutWidget</zorder>
+   <zorder>layoutWidget</zorder>
+   <zorder>label_9</zorder>
+   <zorder>label</zorder>
+   <zorder>layoutWidget</zorder>
+   <zorder>lcdNumber_2</zorder>
+   <zorder>lcdNumber_3</zorder>
+   <zorder>lcdNumber_1</zorder>
+   <zorder>lcdNumber_5</zorder>
+   <zorder>lcdNumber_4</zorder>
+   <zorder>plainTextEdit</zorder>
+   <zorder>pushButton_about</zorder>
+   <zorder>label_15</zorder>
+   <zorder>label_16</zorder>
+   <zorder>label_17</zorder>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1199</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources>
+  <include location="resource.qrc"/>
+ </resources>
+ <connections/>
+</ui>

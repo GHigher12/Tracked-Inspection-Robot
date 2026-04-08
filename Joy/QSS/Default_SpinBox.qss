@@ -1,0 +1,93 @@
+/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+	background-color: #FFFFFF; /* 白色背景，突出蓝色轮廓 */
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4A90E2;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
+/* 按钮悬停状态：背景加深，图标颜色可同步调整（可选） */
+QSpinBox::down-button:hover,
+QSpinBox::up-button:hover {
+    background-color: #EAEAEA;
+    /* 可选：悬停时图标变深（需准备深色图标，或用filter调整） */
+    /* filter: brightness(0.8); */
+}
+
+/* 按钮按下状态：背景更深，模拟按压感 */
+QSpinBox::down-button:pressed,
+QSpinBox::up-button:pressed {
+    background-color: #DFDFDF;
+    /* 可选：按下时图标进一步加深 */
+    /* filter: brightness(0.7); */
+}
+
+/* 中间输入区域：强制文字居中（核心） */
+QSpinBox QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: #333333;
+    font-size: 14px;
+    text-align: center; /* 强制文字水平居中 */
+    padding: 0; /* 清除多余内边距，避免文字偏移 */
+    margin: auto; /* 辅助垂直居中 */
+    selection-background-color: #E8F0FE; /* 选中文本背景，浅蓝色调呼应轮廓 */
+}
+
+/* 禁用状态：整体弱化，图标也变灰 */
+QSpinBox:disabled {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+    color: #AAAAAA;
+}
+
+QSpinBox:disabled::down-button,
+QSpinBox:disabled::up-button {
+    background-color: #F9F9F9;
+    border-color: #EEEEEE;
+}
+
+QSpinBox:disabled::down-arrow,
+QSpinBox:disabled::up-arrow {
+    filter: grayscale(100%) brightness(1.5); /* 图标变灰，适配禁用状态 */
+}

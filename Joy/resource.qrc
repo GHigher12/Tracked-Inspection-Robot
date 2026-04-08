@@ -1,0 +1,18 @@
+<RCC>
+  <qresource prefix="icons">
+    <file>icon/close.png</file>
+    <file>icon/robot_2.png</file>
+    <file>icon/keyboard.png</file>
+    <file>icon/author.png</file>
+    <file>icon/window_icon.png</file>
+    <file>icon/Blog.png</file>
+    <file>icon/QQ.png</file>
+    <file>icon/WX.png</file>
+    <file>icon/author.jpg</file>
+    <file>icon/plus.png</file>
+    <file>icon/reduce.png</file>
+    <file>icon/joysticks.png</file>
+    <file>icon/down_arrow.png</file>
+    <file>icon/robot.png</file>
+  </qresource>
+</RCC>

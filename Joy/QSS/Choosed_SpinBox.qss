@@ -1,0 +1,48 @@
+/* 整体SpinBox样式：圆角+浅背景+轻微阴影 */
+QSpinBox {
+    background-color: #f0f8ff;
+    border: 2px solid; /* 蓝色轮廓（可调整色值：#1677FF更亮，#0E63B3更深） */
+	border-color: #4169e1;
+    border-radius: 6px;
+    padding: 4px 0;
+    min-height: 32px;
+    min-width: 120px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.05);
+}
+
+/* 左侧减号按钮（图标版） */
+QSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: left;
+    width: 34px; /* 微调按钮宽度，适配图标 */
+    border-right: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 7px 0 0 7px;
+}
+
+/* 右侧加号按钮（图标版） */
+QSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: right;
+    width: 34px; /* 与左侧按钮同宽，保持对称 */
+    border-left: 1px solid #DDDDDD;
+    background-color: #F5F5F5;
+    border-radius: 0 7px 7px 0;
+}
+
+/* 减号图标样式：居中+适配尺寸 */
+QSpinBox::down-arrow {
+    image: url(:/icons/icon/reduce.png); /* 替换为实际减号图标路径 */
+    width: 20px; /* 图标宽度（建议16-22px，与按钮适配） */
+    height: 20px; /* 图标高度，与宽度一致 */
+    margin: auto; /* 自动居中（水平+垂直） */
+}
+
+/* 加号图标样式：居中+适配尺寸 */
+QSpinBox::up-arrow {
+    image: url(:/icons/icon/plus.png); /* 替换为实际加号图标路径 */
+    width: 20px;
+    height: 20px;
+    margin: auto; /* 自动居中 */
+}
+
