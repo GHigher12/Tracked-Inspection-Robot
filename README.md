@@ -146,7 +146,7 @@ pip uninstall pyserial
 
 运行 `joystick_with_login.py` 文件，进入登录界面。在用户名输入框中输入用户名（**默认：admin**），在密码框中输入密码（**默认：123456**），可以勾选记住框来记住密码，然后点击登录按钮，可以登录移动式挂轨巡检机器人调试软件。
 
-![登录界面](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps1.jpg)
+![登录界面](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps1.jpg)
 
 **图 4.1-1 登录界面**
 
@@ -154,15 +154,15 @@ pip uninstall pyserial
 
 如果没有账号密码，可以点击上面的**注册**按钮进入注册界面。输入账号和密码，密码输入两次要一致，否则会报错。
 
-![注册界面](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps2.jpg)
+![注册界面](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps2.jpg)
 
 **图 4.1-2 注册界面**
 
-![注册错误](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps3.jpg)
+![注册错误](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps3.jpg)
 
 **图 4.1-3 注册错误**
 
-![注册成功](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps4.jpg)
+![注册成功](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps4.jpg)
 
 **图 4.1-4 注册成功**
 
@@ -173,11 +173,11 @@ pip uninstall pyserial
 | 账号或密码为空 | 弹出 "账号或密码不能为空" 对话框 |
 | 账号不存在或密码错误 | 弹出 "账号或密码错误" 对话框 |
 
-![账号或密码不能为空](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps5.jpg)
+![账号或密码不能为空](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps5.jpg)
 
 **图 4.1-5 账号或密码不能为空**
 
-![账号或密码错误](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps6.jpg)
+![账号或密码错误](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps6.jpg)
 
 **图 4.1-6 账号或密码错误**
 
@@ -194,7 +194,7 @@ pip uninstall pyserial
 
 | |
 |:---:|
-| ![系统主界面](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps7.jpg) |
+| ![系统主界面](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps7.jpg) |
 
 **图 4.2-1 系统主界面**
 
@@ -215,7 +215,7 @@ pip uninstall pyserial
 
 串口配置是软件与机器人通信的基础。
 
-![串口配置模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps8.jpg)
+![串口配置模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps8.jpg)
 
 **图 4.3-1 串口配置模块**
 
@@ -238,7 +238,7 @@ pip uninstall pyserial
 
 > ⚠️ **注意**：若串口未打开时执行指令发送操作，系统将弹出"警告"对话框提示"串口未打开！！！"。
 
-![串口警告对话框](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps9.jpg)
+![串口警告对话框](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps9.jpg)
 
 **图 4.3-2 串口警告对话框**
 
@@ -248,7 +248,7 @@ pip uninstall pyserial
 
 软件支持**手柄控制**和**键盘控制**两种模式，可实现机器人多维度运动调控。
 
-![模式切换](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps10.jpg)
+![模式切换](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps10.jpg)
 
 **图 4.4-1 模式切换**
 
@@ -263,17 +263,17 @@ pip uninstall pyserial
 
 将兼容的游戏手柄通过 USB 接口连接至电脑，软件将自动检测并在状态日志区显示连接信息（如 `------已连接游戏手柄:XboxSeriesXController-------`）；若未检测到手柄，系统将弹出警告提示，自动切换至手动控制模式。
 
-![手柄连接信息](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps11.jpg)
+![手柄连接信息](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps11.jpg)
 
 **图 4.4-2 手柄连接信息**
 
-![手柄警告对话框](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps12.jpg)
+![手柄警告对话框](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps12.jpg)
 
 **图 4.4-3 手柄警告对话框**
 
 ##### 手柄控制映射关系
 
-![手柄按键对应图](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps13.jpg)
+![手柄按键对应图](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps13.jpg)
 
 **图 4.4-4 手柄按键对应图**
 
@@ -292,11 +292,11 @@ pip uninstall pyserial
 | 按钮 5 | 发送停止指令 | - |
 | 按钮 9 | 检测串口 | - |
 
-![按键功能映射关系](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps14.jpg)
+![按键功能映射关系](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps14.jpg)
 
 **图 4.4-5 按键功能映射关系**
 
-![摇杆功能映射关系](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps15.jpg)
+![摇杆功能映射关系](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps15.jpg)
 
 **图 4.4-6 摇杆功能映射关系**
 
@@ -329,7 +329,7 @@ pip uninstall pyserial
 
 在电机对应的数值输入框中直接输入目标速度值，滑块将同步联动。
 
-![键盘功能映射关系](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps16.jpg)
+![键盘功能映射关系](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps16.jpg)
 
 **图 4.4-7 键盘功能映射关系**
 
@@ -346,7 +346,7 @@ pip uninstall pyserial
 
 速度阈值修改后，各电机的速度调节滑块和输入框的最大/最小值将同步更新，确保电机速度不超过当前设定的阈值。
 
-![速度阈值调节模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps17.jpg)
+![速度阈值调节模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps17.jpg)
 
 **图 4.5-1 速度阈值调节模块**
 
@@ -375,7 +375,7 @@ pip uninstall pyserial
 
 所有操作的结果会实时同步到数值显示框，同时该数值也会作为电机控制指令的核心参数。
 
-![速度输入模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps18.jpg)
+![速度输入模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps18.jpg)
 
 **图 4.6-1 速度输入模块**
 
@@ -387,7 +387,7 @@ pip uninstall pyserial
 
 电机控制遵循的协议格式如下：
 
-![电机控制协议](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps19.jpg)
+![电机控制协议](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps19.jpg)
 
 **图 4.7-1 电机控制协议**
 
@@ -434,7 +434,7 @@ pip uninstall pyserial
 
 所有电机立即停止运行，速度值归零，LCD 显示模块同步显示所有电机速度为 0，确保机器人安全停机。
 
-![指令发送停止模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps20.jpg)
+![指令发送停止模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps20.jpg)
 
 **图 4.7-2 指令发送停止模块**
 
@@ -455,7 +455,7 @@ pip uninstall pyserial
 | 设备连接 | 手柄连接状态、串口连接状态提示 |
 | 错误提示 | 串口连接失败、账号密码错误等信息及时间戳 |
 
-![文本日志监控模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps21.jpg)
+![文本日志监控模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps21.jpg)
 
 **图 4.8-1 文本日志监控模块**
 
@@ -463,7 +463,7 @@ pip uninstall pyserial
 
 作为状态监控的可视化核心模块，实时同步展示各电机（行走、升降、回转、左侧、右侧）的当前运动速度值。
 
-![速度 LCD 显示监控模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps22.jpg)
+![速度 LCD 显示监控模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps22.jpg)
 
 **图 4.8-2 速度 LCD 显示监控模块**
 
@@ -473,7 +473,7 @@ pip uninstall pyserial
 
 点击主界面右上角**关于**按钮，将弹出关于作者信息窗口，窗口中包含软件相关支持链接。点击链接按钮，系统将自动打开默认浏览器并访问指定 URL。查看完成后，关闭关于窗口即可返回主界面。
 
-![作者信息模块](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps23.jpg)
+![作者信息模块](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps23.jpg)
 
 **图 4.9-1 作者信息模块**
 
@@ -483,11 +483,11 @@ pip uninstall pyserial
 
 界面集成手柄与键盘两种控制方法的使用说明：手柄通过摇杆/按键对应电机动作，键盘用快捷键切换电机、调节速度。
 
-![键盘控制方法说明](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps24.jpg)
+![键盘控制方法说明](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps24.jpg)
 
 **图 4.10-1 键盘控制方法说明**
 
-![手柄控制方法说明](file:///C:\Users\25354\AppData\Local\Temp\ksohtml33596\wps25.jpg)
+![手柄控制方法说明](https://ghigher-picture-bed.oss-cn-qingdao.aliyuncs.com/img_for_typora/wps25.jpg)
 
 **图 4.10-2 手柄控制方法说明**
 
