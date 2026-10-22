@@ -264,4 +264,4 @@ class Ui_login_MainWindow(object):
         self.pushButton_tab_1.setText(_translate("MainWindow", "登录"))
         self.pushButton_tab_2.setText(_translate("MainWindow", "注册"))
         self.label_3.setText(_translate("MainWindow", "移动式挂轨巡检机器人调试软件"))
-import resource
+import robot_resources

@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "port": "/dev/ttyUSB0",
+  "baudrate": 115200,
+  "connection_timeout_seconds": 60,
+  "settle_seconds": 2,
+  "actions": [
+    {
+      "name": "正向初始化",
+      "duration_seconds": 5,
+      "motor_speeds": {"rotation": 0, "left": 10, "right": 10, "walk": 50, "lift": 50}
+    },
+    {
+      "name": "反向回退",
+      "duration_seconds": 5,
+      "motor_speeds": {"rotation": 0, "left": -10, "right": -10, "walk": -50, "lift": -50}
+    }
+  ]
+}

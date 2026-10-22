@@ -2234,4 +2234,4 @@ class Ui_MainWindow(object):
         self.comboBox_speed_threshold.setItemText(4, _translate("MainWindow", "250"))
         self.comboBox_speed_threshold.setItemText(5, _translate("MainWindow", "300"))
         self.label_17.setText(_translate("MainWindow", "键盘控制"))
-import resource
+import robot_resources

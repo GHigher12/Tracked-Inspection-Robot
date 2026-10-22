@@ -2,6 +2,10 @@
 
 > 基于 PyQt5 的移动式挂轨巡检机器人调试软件 | 串口通信 · 手柄控制 · 键盘操作
 
+**下载 1.0.0：** [发布页面](https://github.com/GHigher12/Tracked-Inspection-Robot/releases/tag/1.0.0) · [Windows 程序](https://github.com/GHigher12/Tracked-Inspection-Robot/releases/download/1.0.0/TrackedInspectionRobot.exe) · [Jetson 离线包 robot.tar.gz](https://github.com/GHigher12/Tracked-Inspection-Robot/releases/download/1.0.0/robot.tar.gz) · [Jetson 离线 deb](https://github.com/GHigher12/Tracked-Inspection-Robot/releases/download/1.0.0/tracked-inspection-robot-offline_1.0.0_arm64.deb)。无需安装 Python/Qt，详细步骤见 [打包说明](packaging/README.md)。
+
+**Jetson 登录后自启动：** 最新 OFFLINE 包内执行 `sudo bash configure-login-startup.sh nano` 后重启；手动输入密码进入桌面后，自动连接 `/dev/ttyUSB0` 并执行指定电机正反转各 5 秒的初始化。详见 [配置步骤](packaging/jetson-offline/登录后自启动说明.md)。
+
 ---
 
 ## 目录
@@ -29,6 +33,7 @@
   - [4.8 状态监控模块](#48-状态监控模块)
   - [4.9 作者信息模块](#49-作者信息模块)
   - [4.10 操作信息模块](#410-操作信息模块)
+  - [4.11 动作录制、播放与回退](#411-动作录制播放与回退)
 
 ---
 
@@ -492,6 +497,36 @@ pip uninstall pyserial
 **图 4.10-2 手柄控制方法说明**
 
 ---
+
+### 4.11 动作录制、播放与回退
+
+此功能位于 `Joy/joystick_main.py` 的窗口底部。
+
+窗口支持拖动调整大小及最大化：串口配置、电机控制、机器人示意图和日志区会自动布局，机器人示意图与五个速度数值保持对应；底部录制按钮持续可见。日志和手柄帮助之间的分隔条也可以拖动。
+
+串口检测会合并标准串口枚举与 Windows 系统串口映射，以支持 Eltima 等虚拟串口。下拉框中的虚拟 COM 口用于调试，是否连接到真实机器人取决于实际硬件和转发配置。
+
+Linux 默认串口为 `/dev/ttyUSB0`；除 pyserial 枚举外，还补充扫描串口设备节点。串口下拉框允许直接输入路径后打开，检测不到不再阻止尝试连接。未发现设备时显示的默认路径不代表设备已连接。
+7 寸屏上整套界面统一等比例缩放，保持横向主控制区，日志、示意图和录制按钮同时显示，不再纵向堆叠或依赖滚动。
+Jetson 初始化动作在 `~/.config/tracked-inspection-robot/startup.json` 中自定义；每步 `duration_seconds` 为秒，详见 [启动配置说明](packaging/jetson-offline/启动配置说明.md)。
+
+启动方式（项目根目录）：
+
+```powershell
+.\.venv\Scripts\python.exe .\Joy\joystick_main.py
+```
+
+1. 打开机器人串口，将机器人停稳，点击 **开始录制**。程序先发送停止指令，再开始计时。
+2. 使用原有键盘、界面或手柄操作各个电机。手动模式使用“发送”按钮或 `R` 键，手柄模式使用原发送键；仅修改速度数值或摇杆而没有实际发送的动作不会被录制。录制五个电机各自的速度、方向、持续时间，以及停止等待的时间。
+3. 点击 **结束录制**，程序发送停止指令并显示“录制完成”、动作段数和总时长。录制过程中原“停止”操作仍可使用，停止后的等待也会被记录。
+4. 点击 **保存录制**，选择一个目录。程序在其中新建独立文件夹，保存两个文件：`forward.json`（录制的正向动作）与 `return.json`（倒序反向的回退动作）。Windows 默认位置为 `%LOCALAPPDATA%\TrackedInspectionRobot\recordings`，Jetson 默认位置为 `~/.local/share/tracked-inspection-robot/recordings`，安装目录无需写权限。
+5. 点击 **播放**，按录制顺序执行正向动作；点击 **回退**，按相反顺序执行反向动作。再次打开程序时，使用 **加载录制** 选择任一文件，程序会读取并校验同一文件夹中的两个文件。
+
+例如：先让电机 1 以 `+10` 运行 2 秒，再让电机 4 以 `+20` 运行 3 秒，回退就是先让电机 4 以 `-20` 运行 3 秒，再让电机 1 以 `-10` 运行 2 秒；同时运动的各电机也会分别反向。指令包中的方向、速度高低字节和校验和会重新生成。
+
+新增按钮没有键盘快捷键和手柄按键映射，不占用原有操作。回放时锁定手动运动输入，原“停止”按钮、`T` 键和手柄停止键仍可中止回放；完成或中止后会发送停止指令。退出时会提示保存尚未保存的录制。
+
+**位置与精度：** 现有串口协议提供速度和方向，没有编码器位置、距离或角度反馈。这里的 `10` 是原程序的速度数值，不是前进 10 厘米或旋转 10 度。回退以相反方向、相同时长尽量还原运动，不能保证精确回到原点；播放和回退均从机器人当前实际位置开始，重复执行会继续累积运动。精确回零需要下位机的位置反馈或回零传感器。
 
 ## 使用说明
 

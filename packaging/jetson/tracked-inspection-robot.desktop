@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Tracked Inspection Robot
+Name[zh_CN]=巡检机器人调试软件
+Comment=Serial control, joystick control and motion recording
+Exec=/usr/bin/tracked-inspection-robot
+Icon=tracked-inspection-robot
+Terminal=false
+Categories=Science;Development;
+StartupNotify=true

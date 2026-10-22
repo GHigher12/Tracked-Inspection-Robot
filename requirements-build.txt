@@ -1,0 +1,3 @@
+# Windows packaging only. Jetson uses the Ubuntu system packages.
+PyInstaller>=6.0,<7
+Pillow>=10,<14

@@ -1,8 +1,7 @@
-import serial
-import serial.tools.list_ports
+from Joy.serial_ports import discover_serial_ports
 
 
-ports_list = list(serial.tools.list_ports.comports())
+ports_list = discover_serial_ports()
 print(ports_list)
 if len(ports_list) <= 0:
     print("无串口设备。")

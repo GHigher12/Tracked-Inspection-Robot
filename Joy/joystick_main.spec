@@ -1,16 +1,17 @@
-# -*- mode: python ; coding: utf-8 -*-
+# Build with: python -m PyInstaller --noconfirm --clean Joy/joystick_main.spec
+from pathlib import Path
 
-
+SOURCE = Path(SPECPATH)
 a = Analysis(
-    ['joystick_UI.py'],
-    pathex=[],
+    [str(SOURCE / 'joystick_main.py')],
+    pathex=[str(SOURCE)],
     binaries=[],
-    datas=[],
+    datas=[(str(SOURCE / 'QSS'), 'QSS')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['tkinter', 'PyQt5.QtWebEngineWidgets'],
     noarchive=False,
     optimize=0,
 )
@@ -22,11 +23,11 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='joystick_UI',
+    name='TrackedInspectionRobot',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,
@@ -35,5 +36,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['icon\\robot_logo.png'],
+    icon=[str(SOURCE / 'icon' / 'robot_logo_256.png')],
 )

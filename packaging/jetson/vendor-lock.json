@@ -1,0 +1,9 @@
+{
+  "filename": "pygame-2.1.2-cp36-cp36m-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+  "url": "https://files.pythonhosted.org/packages/e8/87/1c9184aa476a1d851d217346e6833c3f374312fb3fabe8a335728261b772/pygame-2.1.2-cp36-cp36m-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+  "sha256": "dd528dbb91eca16f7522c975d0f9e94b95f6b5024c82c3247dc0383d242d33c6",
+  "source_metadata": "https://pypi.org/pypi/pygame/2.1.2/json",
+  "python": "CPython 3.6",
+  "architecture": "aarch64",
+  "minimum_glibc": "2.17"
+}

@@ -1,15 +1,19 @@
 import sys
 import serial
-import serial.tools.list_ports
 import time
 import datetime
+from pathlib import Path
 
-from PyQt5.QtWidgets import QMainWindow, QApplication, QWidget, QMessageBox, QDialog
+from PyQt5.QtWidgets import QMainWindow, QApplication, QWidget, QMessageBox, QDialog, QComboBox
 from PyQt5.QtCore import QTimer, QUrl, Qt
 from PyQt5.QtGui import QDesktopServices
 
 from IIR_Test import Ui_MainWindow
 from author_dialog import Ui_Dialog
+from recording_controls import MotionRecordingMixin
+from startup_control import StartupControlMixin
+from serial_ports import discover_serial_ports, DEFAULT_LINUX_PORT
+from app_paths import APP_VERSION, recordings_directory
 import pygame
 
 
@@ -29,8 +33,8 @@ class ChildWindow(QDialog, Ui_Dialog):
             print(f"无效的 URL：{url_str}")  # 调试信息
 
 
-class MyMainWindow(QMainWindow, Ui_MainWindow):
-    def __init__(self, parent=None):
+class MyMainWindow(StartupControlMixin, MotionRecordingMixin, QMainWindow, Ui_MainWindow):
+    def __init__(self, parent=None, enable_joystick=True):
         super(MyMainWindow, self).__init__(parent)
         self.setupUi(self)
 
@@ -41,14 +45,15 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         self.lcdNumber_list = [self.lcdNumber_1, self.lcdNumber_2, self.lcdNumber_3, self.lcdNumber_4, self.lcdNumber_5]
         self.current_index = 0
 
-        with open("./QSS/Default_SpinBox.qss", "r", encoding="utf-8") as default_f:
+        resource_dir = Path(__file__).resolve().parent
+        with open(resource_dir / "QSS/Default_SpinBox.qss", "r", encoding="utf-8") as default_f:
             self.default_spinbox = default_f.read()
-        with open("./QSS/Choosed_SpinBox.qss", "r", encoding="utf-8") as choosed_f:
+        with open(resource_dir / "QSS/Choosed_SpinBox.qss", "r", encoding="utf-8") as choosed_f:
             self.choosed_spinbox = choosed_f.read()
 
-        with open("./QSS/Default_PushButton.qss", "r", encoding="utf-8") as default_p:
+        with open(resource_dir / "QSS/Default_PushButton.qss", "r", encoding="utf-8") as default_p:
             self.default_pushbutton = default_p.read()
-        with open("./QSS/Pressed_PushButton.css", "r", encoding="utf-8") as pressed_p:
+        with open(resource_dir / "QSS/Pressed_PushButton.css", "r", encoding="utf-8") as pressed_p:
             self.pressed_pushbutton = pressed_p.read()
 
         self.stop_list = [255, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -61,8 +66,11 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         self.multiple_motion_cmd = self.check_cmd = self.cmd = []
 
         self.ser = serial.Serial()
-        self.ser.port = 'COM1'
-        self.ser.baud = 115200
+        self.ser.port = None
+        self.ser.baudrate = 115200
+        self.ser.write_timeout = 0.5
+        if sys.platform.startswith("linux"):
+            self.ser.exclusive = True
         self.ser_flag = True
         self.parity_dict = {"None": serial.PARITY_NONE, "Odd": serial.PARITY_ODD, "Even": serial.PARITY_EVEN}
         self.stopbit_dict = {"1": serial.STOPBITS_ONE, "1.5": serial.STOPBITS_ONE_POINT_FIVE, "2": serial.STOPBITS_TWO}
@@ -81,12 +89,21 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         self.plainTextEdit.setReadOnly(True)
 
         self.axis_motion = {0: 4, 1: 5, 2: 1, 4: 2, 5: 3}
+        self.init_recording_controls()
 
-        if self.radioButton.isChecked():
+        if enable_joystick and self.radioButton.isChecked():
             self.pushButton_send.setEnabled(False)
             self.joystick_init()
+        else:
+            self.radioButton.setChecked(False)
+            self.joystick_flag = False
+            self.pushButton_send.setEnabled(True)
 
         self.init()
+        self.comboBox_serial.setEditable(True)
+        self.comboBox_serial.setInsertPolicy(QComboBox.NoInsert)
+        self.speed_threshold_change()
+        self.check_port()
 
     def init(self):
 
@@ -119,29 +136,52 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         # 检测所有存在的串口，将信息存储在字典中
         self.Com_Dict = {}
 
-        port_list = list(serial.tools.list_ports.comports())  # 获取当前系统上所有可用串口的信息，并将这些信息存储在 port_list 列表中
+        port_list = discover_serial_ports()
+        previous_port = self.comboBox_serial.currentText()
         self.comboBox_serial.clear()
         for port in port_list:
             self.Com_Dict["%s" % port[0]] = "%s" % port[1]
             self.comboBox_serial.addItem(port[0])
+            self.comboBox_serial.setItemData(self.comboBox_serial.count() - 1, port.description, Qt.ToolTipRole)
             msg_check = f"------检测到串口：{port[0]} {port[1]}-----"
             print(msg_check)
             self.plainTextEdit.appendPlainText(msg_check)
         # 无串口判断
+        preferred_port = previous_port
+        if sys.platform.startswith("linux") and not preferred_port.startswith("/dev/"):
+            preferred_port = DEFAULT_LINUX_PORT
+        if sys.platform.startswith("linux") and preferred_port.startswith("/dev/"):
+            if self.comboBox_serial.findText(preferred_port) < 0:
+                self.comboBox_serial.insertItem(0, preferred_port)
+                self.comboBox_serial.setItemData(0, "未检测到设备；可尝试直接打开以查看系统错误。", Qt.ToolTipRole)
+            self.comboBox_serial.setCurrentText(preferred_port)
         if len(self.Com_Dict) == 0:
-            self.comboBox_serial.addItem("None")
+            if not sys.platform.startswith("linux"):
+                self.comboBox_serial.setEditText("")
+            self.plainTextEdit.appendPlainText("未检测到串口，请检查连接、供电或 USB 转串口驱动。")
+        elif previous_port in self.Com_Dict and not sys.platform.startswith("linux"):
+            self.comboBox_serial.setCurrentText(previous_port)
 
     def open_port(self):
         if self.ser_flag:
-            self.ser.port = self.comboBox_serial.currentText()  # 串口号
+            selected = self.comboBox_serial.currentText().strip()
+            direct_port = ((sys.platform.startswith("linux") and selected.startswith("/dev/") and ".." not in selected)
+                           or (sys.platform == "win32" and selected.upper().startswith("COM") and selected[3:].isdigit()))
+            if selected not in self.Com_Dict and not direct_port:
+                QMessageBox.warning(self, "没有可用串口", "请选择串口或输入 /dev/ttyUSB0 等设备路径后打开。")
+                return
+            self.ser.port = selected  # 允许手动打开，检测结果不再作为唯一依据。
             self.ser.baudrate = int(self.comboBox_baud.currentText())  # 波特率
             self.ser.bytesize = int(self.comboBox_databit.currentText())
             self.ser.parity = self.parity_dict[self.comboBox_checkbit.currentText()]
             self.ser.stopbits = self.stopbit_dict[self.comboBox_stopbit.currentText()]
             self.ser.timeout = 0.5
             # print(self.ser.port, self.ser.baudrate, self.ser.parity, self.ser.stopbits)
-            time.sleep(0.1)
-            self.ser.open()
+            try:
+                self.ser.open()
+            except (serial.SerialException, OSError) as exc:
+                QMessageBox.warning(self, "打开串口失败", "{}\n{}\n设备不存在请检查 USB/驱动；权限不足请重新执行权限配置并注销登录。".format(self.ser.port, exc))
+                return
             self.get_current_time()
             serial_open_msg = f"------------------串口:{self.ser.port}打开成功------------------"
             print(serial_open_msg)
@@ -150,6 +190,7 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
             self.pushButton_open.setEnabled(True)
             self.pushButton_open.setText("关闭串口")
         else:
+            self.shutdown_motion()
             self.ser.close()
             self.get_current_time()
             serial_close_msg = f"------------------串口:{self.ser.port}关闭成功------------------"
@@ -158,6 +199,7 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
             self.ser_flag = True
             self.pushButton_open.setEnabled(True)
             self.pushButton_open.setText("打开串口")
+        self._update_recording_controls()
 
     def handle_motion_list(self, motion_speed):
         motion_list = [0 for i in range(12)]
@@ -176,9 +218,9 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
 
         for i in range(len(self.slider_list)):
             self.slider_list[i].setMaximum(self.max_speed)
-            self.slider_list[i].setMinimum(-self.max_speed + 1)
+            self.slider_list[i].setMinimum(-self.max_speed)
             self.spinBox_list[i].setMaximum(self.max_speed)
-            self.spinBox_list[i].setMinimum(-self.max_speed + 1)
+            self.spinBox_list[i].setMinimum(-self.max_speed)
 
     def single_motion_init(self, flag, id, direction, speed):
         single_motion_cmd = {id: [flag, direction]}
@@ -196,13 +238,13 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         multiple_motion_list = [[motion_list[i], motion_list[i + 1]] for i in range(0, len(motion_list), 2)]
         flag = 1
         multiple_motion_cmd = []
-        for i in multiple_motion_list:
+        for index, i in enumerate(multiple_motion_list):
             if i[0] == 0 and i[1] == 0:
                 flag = 0
             else:
                 flag = 1
-            single_motion_cmd = self.single_motion_init(flag, i.index, i[0], i[1])
-            multiple_motion_cmd += single_motion_cmd[i.index]
+            single_motion_cmd = self.single_motion_init(flag, index, i[0], i[1])
+            multiple_motion_cmd += single_motion_cmd[index]
         return multiple_motion_cmd
 
     def check_calc(self, non_check_cmd):
@@ -217,57 +259,26 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         return check_cmd
 
     def send_cmd(self):
-        if self.ser_flag is False:
-            self.motion_speed = [0 for i in range(5)]
-            for id, spinBox in enumerate(self.spinBox_list):
-                self.motion_speed[id] = spinBox.value()
-                self.lcdNumber_list[id].display(spinBox.value())
-            # print("motion_speed:", self.motion_speed)
-            self.motion_list = self.handle_motion_list(self.motion_speed)
-            # print("motion_list:", self.motion_list)
-            self.multiple_motion_cmd = self.multiple_motion_init(self.motion_list)
-            # print("multiple_motion_cmd:", self.multiple_motion_cmd)
-            self.check_cmd = self.check_calc(self.start_cmd + self.multiple_motion_cmd + self.end_cmd)
-            self.cmd = self.start_cmd + self.multiple_motion_cmd + self.end_cmd + self.check_cmd
-            msg_send_cmd = f"---------------------------发送指令---------------------------\n {self.cmd}"
-            self.get_current_time()
-            print(msg_send_cmd)
-            self.plainTextEdit.appendPlainText(msg_send_cmd)
-
-            send_datas = bytes(self.cmd)
-            self.ser.write(send_datas)
-        else:
-            msg_box = QMessageBox(QMessageBox.Warning, "警告", "串口未打开！！！", QMessageBox.Ok, self)
-            # 执行对话框（阻塞当前窗口，点击按钮后返回）
-            msg_box.exec_()
-            msg_exec = "------------------消息提示框：用户点击了「确定」------------------"
-            self.get_current_time()
-            print(msg_exec)
-            self.plainTextEdit.appendPlainText(msg_exec)
+        if self.playback_active:
+            return
+        if not self._require_connection():
+            return
+        speeds = [spin.value() for spin in self.spinBox_list]
+        if self._send_speeds(speeds):
+            self._show_motor_speeds(speeds)
+            self._motion_log(f"---------------------------发送指令---------------------------\n {self.cmd}")
 
     def stop_cmd(self):
-        if self.ser_flag is False:
-            for id, spinbox in enumerate(self.spinBox_list):
-                spinbox.setValue(0)
-                self.lcdNumber_list[id].display(0)
-            self.motion_list = self.motion_list_init
-            print(f"motion_list is init {self.motion_list}")
-            stop_cmd = bytes(self.stop_list)
-            self.ser.write(bytes(stop_cmd))
-            msg_stop_cmd = "------------------------停止指令已发送-----------------------"
-            self.get_current_time()
-            print(msg_stop_cmd)
-            self.plainTextEdit.appendPlainText(msg_stop_cmd)
-        else:
-            msg_box = QMessageBox(QMessageBox.Warning, "警告", "串口未打开！！！", QMessageBox.Ok, self)
-            # 执行对话框（阻塞当前窗口，点击按钮后返回）
-            msg_box.exec_()
-            msg_exec = "------------------消息提示框：用户点击了「确定」------------------"
-            self.get_current_time()
-            print(msg_exec)
-            self.plainTextEdit.appendPlainText(msg_exec)
+        if self.playback_active:
+            self.stop_playback()
+            return
+        if self._require_connection() and self._send_speeds([0] * 5):
+            self._show_motor_speeds([0] * 5)
+            self._motion_log("------------------------停止指令已发送-----------------------")
 
     def joystick_flag_reset(self):
+        if self.playback_active:
+            return
         if self.joystick_flag:
             self.joystick_flag = False
             msg_joystick_control = "------------------------关闭手柄控制-----------------------"
@@ -286,7 +297,7 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
             self.joystick_init()
 
     def joystick_init(self):
-        pygame.init()
+        pygame.display.init()
         pygame.joystick.init()
         self.joystick_count = pygame.joystick.get_count()
         if self.joystick_count > 0:
@@ -303,10 +314,7 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
             self.joystick_flag = False
             self.pushButton_send.setEnabled(True)
             self.joystick_timer.stop()
-            msg_box = QMessageBox(QMessageBox.Warning, "警告", "未检测到游戏手柄！！！", QMessageBox.Ok, self)
-            # 执行对话框（阻塞当前窗口，点击按钮后返回）
-            msg_box.exec_()
-            msg_exec = "------------------消息提示框：用户点击了「确定」------------------"
+            msg_exec = "未检测到游戏手柄，已切换为键盘/手动控制。"
             self.get_current_time()
             print(msg_exec)
             self.plainTextEdit.appendPlainText(msg_exec)
@@ -319,6 +327,17 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         self.comboBox_speed_threshold.setCurrentIndex(self.speed_index)
 
     def joystick_control(self):
+        if self.playback_active:
+            # Keep the existing gamepad STOP/exit buttons working during replay.
+            for event in pygame.event.get():
+                if event.type == pygame.JOYBUTTONDOWN:
+                    if event.button == 5:
+                        self.stop_cmd()
+                        return
+                    if event.button == 1:
+                        self.close()
+                        return
+            return
         self.motion_list, self.motion_speed = self.motion_list_reset(self.joystick, self.motion_list, self.motion_speed)
         self.multiple_motion_cmd = self.multiple_motion_init(self.motion_list)
         self.check_cmd = self.check_calc(self.start_cmd + self.multiple_motion_cmd + self.end_cmd)
@@ -332,21 +351,8 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
                 if event.button == 0:
                     self.pushButton_open.click()
                 if event.button == 1:
-                    exec_time = str(datetime.datetime.fromtimestamp(time.time()))[:-3]
-                    msg_exec_time = f"[{exec_time}]"
-                    if self.ser_flag is False:
-                        if self.joystick_flag:
-                            self.joystick_timer.stop()
-                        time.sleep(1)
-                        self.motion_list = self.motion_list_init
-                        stop_cmd = bytes(self.stop_list)
-                        self.ser.write(bytes(stop_cmd))
-                        self.ser.close()
-                        print(msg_exec_time)
-                        print(f"------------------串口:{self.ser.port}关闭成功------------------")
-                    print(msg_exec_time)
-                    print("-----------------------界面退出-----------------------")
-                    QApplication.quit()
+                    self.close()
+                    return
                 if event.button == 2:
                     self.speed_index += 1
                     self.set_speed_threshold()
@@ -354,42 +360,9 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
                     self.speed_index -= 1
                     self.set_speed_threshold()
                 if event.button == 4:
-                    if self.ser_flag is False:
-                        send_cmd = bytes(self.cmd)
-                        self.ser.write(send_cmd)
-                        msg_send_cmd = f"---------------------------发送指令---------------------------\n {self.cmd}"
-                        self.get_current_time()
-                        print(msg_send_cmd)
-                        self.plainTextEdit.appendPlainText(msg_send_cmd)
-                        for id, speed in enumerate(self.motion_speed):
-                            self.lcdNumber_list[id].display(speed)
-                    else:
-                        msg_box = QMessageBox(QMessageBox.Warning, "警告", "串口未打开！！！", QMessageBox.Ok, self)
-                        msg_box.exec_()
-                        msg_exec = "------------------消息提示框：用户点击了「确定」------------------"
-                        self.get_current_time()
-                        print(msg_exec)
-                        self.plainTextEdit.appendPlainText(msg_exec)
+                    self.send_cmd()
                 if event.button == 5:
-                    if self.ser_flag is False:
-                        for id, spinbox in enumerate(self.spinBox_list):
-                            spinbox.setValue(0)
-                            self.lcdNumber_list[id].display(0)
-                        self.motion_list = self.motion_list_init
-                        stop_cmd = bytes(self.stop_list)
-                        self.ser.write(bytes(stop_cmd))
-                        msg_stop_cmd = "------------------------停止指令已发送-----------------------"
-                        self.get_current_time()
-                        print(msg_stop_cmd)
-                        self.plainTextEdit.appendPlainText(msg_stop_cmd)
-                    else:
-                        msg_box = QMessageBox(QMessageBox.Warning, "警告", "串口未打开！！！", QMessageBox.Ok, self)
-                        # 执行对话框（阻塞当前窗口，点击按钮后返回）
-                        msg_box.exec_()
-                        msg_exec = "------------------消息提示框：用户点击了「确定」------------------"
-                        self.get_current_time()
-                        print(msg_exec)
-                        self.plainTextEdit.appendPlainText(msg_exec)
+                    self.stop_cmd()
 
 
             elif event.type == pygame.JOYAXISMOTION:
@@ -490,6 +463,13 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
                 spin.setStyleSheet(self.default_spinbox)
 
     def keyPressEvent(self, event):
+        if self.playback_active:
+            if event.key() == Qt.Key_T:
+                self.stop_cmd()
+            elif event.key() == Qt.Key_X:
+                self.close()
+            event.accept()
+            return
         spin_count = len(self.spinBox_list)  # SpinBox总数
         current_spin = self.spinBox_list[self.current_index]  # 当前选中的SpinBox
         # 1. W键：索引递增（切换到下一个SpinBox）
@@ -526,21 +506,8 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         elif event.key() == Qt.Key_T:
             self.pushButton_stop.click()
         elif event.key() == Qt.Key_X:
-            exec_time = str(datetime.datetime.fromtimestamp(time.time()))[:-3]
-            msg_exec_time = f"[{exec_time}]"
-            if self.ser_flag is False:
-                if self.joystick_flag:
-                    self.joystick_timer.stop()
-                time.sleep(1)
-                self.motion_list = self.motion_list_init
-                stop_cmd = bytes(self.stop_list)
-                self.ser.write(bytes(stop_cmd))
-                self.ser.close()
-                print(msg_exec_time)
-                print(f"------------------串口:{self.ser.port}关闭成功------------------")
-            print(msg_exec_time)
-            print("-----------------------界面退出-----------------------")
-            QApplication.quit()
+            self.close()
+            return
         # 其他按键不处理
         super().keyPressEvent(event)
 
@@ -552,6 +519,7 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         self.plainTextEdit.appendPlainText(msg_current_time)
 
     def closeEvent(self, event):
+        self.shutdown_motion()
         quitMsgBox = QMessageBox()
         quitMsgBox.setWindowTitle('确认提示')
         quitMsgBox.setText('你确认退出吗？')
@@ -560,21 +528,23 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
         buttonY.setText('确定')
         buttonN = quitMsgBox.button(QMessageBox.No)
         buttonN.setText('取消')
-        quitMsgBox.exec_()
+        with self.pause_gamepad_for_dialog():
+            quitMsgBox.exec_()
         if quitMsgBox.clickedButton() == buttonY:
+            if not self._confirm_replace_recording():
+                event.ignore()
+                return
             timestamp = time.time()
             exec_time = str(datetime.datetime.fromtimestamp(timestamp))[:-3]
             msg_exec_time = f"[{exec_time}]"
             if self.ser_flag is False:
                 if self.joystick_flag:
                     self.joystick_timer.stop()
-                time.sleep(1)
-                self.motion_list = self.motion_list_init
-                stop_cmd = bytes(self.stop_list)
-                self.ser.write(bytes(stop_cmd))
                 self.ser.close()
                 print(msg_exec_time)
                 print(f"------------------串口:{self.ser.port}关闭成功------------------")
+            self.joystick_timer.stop()
+            self.record_status_timer.stop()
             event.accept()
             print(msg_exec_time)
             print("-----------------------界面退出-----------------------")
@@ -583,7 +553,75 @@ class MyMainWindow(QMainWindow, Ui_MainWindow):
 
 
 if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    myWin = MyMainWindow()
-    myWin.show()
+    import argparse
+    import json
+    import os
+    import tempfile
+    from PyQt5.QtCore import qVersion
+    from PyQt5.QtGui import QPixmap
+
+    parser = argparse.ArgumentParser(description="巡检机器人调试软件")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--self-check", metavar="REPORT_JSON", help="检查界面资源后退出，不打开机器人串口")
+    mode.add_argument("--startup-config", metavar="JSON", help="登录桌面后自动连接串口并初始化（会使机器人运动）")
+    mode.add_argument("--prepare-startup-config", metavar="JSON", help="创建或升级外部启动配置，不打开界面或串口")
+    parser.add_argument("--baudrate", type=int, help="准备启动配置时覆盖串口波特率")
+    options, qt_arguments = parser.parse_known_args()
+    if options.prepare_startup_config:
+        from startup_profile import prepare_profile
+        try:
+            profile = prepare_profile(options.prepare_startup_config, options.baudrate)
+        except (OSError, ValueError) as exc:
+            sys.exit("启动配置未修改：{}".format(exc))
+        sys.exit(0)
+    if options.baudrate is not None:
+        parser.error("--baudrate 仅用于 --prepare-startup-config")
+    if options.self_check:
+        os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    app = QApplication([sys.argv[0]] + qt_arguments)
+    app.setApplicationName("TrackedInspectionRobot")
+    app.setApplicationVersion(APP_VERSION)
+    if options.startup_config:
+        from PyQt5.QtCore import QLockFile
+        from app_paths import application_data_directory
+        lock_dir = application_data_directory()
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        startup_lock = QLockFile(str(lock_dir / "login-startup.lock"))
+        startup_lock.setStaleLockTime(0)
+        if not startup_lock.tryLock(0):
+            sys.exit("登录自启动软件已经运行，跳过重复启动。")
+    myWin = MyMainWindow(enable_joystick=not bool(options.self_check))
+    if getattr(myWin, "use_compact_screen", False) and not options.self_check:
+        myWin.showMaximized()
+    else:
+        myWin.show()
+    if options.startup_config:
+        myWin.start_login_initialization(options.startup_config)
+    if options.self_check:
+        app.processEvents()
+        directory = recordings_directory()
+        directory.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryFile(dir=str(directory)) as probe:
+            probe.write(b"write check")
+        report = {
+            "version": APP_VERSION,
+            "qt_version": qVersion(),
+            "frozen": bool(getattr(sys, "frozen", False)),
+            "qss_files_present": all((Path(__file__).resolve().parent / "QSS" / name).is_file()
+                                     for name in ("Default_SpinBox.qss", "Choosed_SpinBox.qss",
+                                                  "Default_PushButton.qss", "Pressed_PushButton.css")),
+            "robot_image_present": not QPixmap(":/icons/icon/robot.png").isNull(),
+            "recordings_directory": str(directory),
+            "recordings_directory_writable": True,
+            "recording_controls_present": hasattr(myWin, "button_record_return"),
+            "detected_ports": list(myWin.Com_Dict),
+            "serial_opened": myWin.ser.is_open,
+        }
+        Path(options.self_check).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        sys.exit(0 if report["qss_files_present"] and report["robot_image_present"]
+                 and report["recording_controls_present"] and not report["serial_opened"] else 1)
+    import signal
+    app.aboutToQuit.connect(myWin.shutdown_motion)
+    signal.signal(signal.SIGTERM, lambda signum, frame: app.quit())
+    signal.signal(signal.SIGINT, lambda signum, frame: app.quit())
     sys.exit(app.exec_())

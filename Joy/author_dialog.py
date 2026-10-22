@@ -151,4 +151,4 @@ class Ui_Dialog(object):
         self.commandLinkButton.setText(_translate("Dialog", "Jump"))
         self.label_2.setText(_translate("Dialog", "Ychui"))
         self.label_4.setText(_translate("Dialog", "        2535410943          "))
-import resource
+import robot_resources
